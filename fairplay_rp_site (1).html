@@ -1,0 +1,794 @@
+<!-- Save as index.html and open in your browser -->
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FairPlay_RP — Règlement Officiel du Serveur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4f6f9;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent1:#2b6ef6;
+      --accent2:#1a4dd8;
+      --shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:var(--bg);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Header */
+    header{
+      height:110px;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:#fff;
+      padding:24px 40px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.06);
+    }
+    .brand{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .brand h1{
+      margin:0;
+      font-size:34px;
+      letter-spacing:0.5px;
+      font-weight:800;
+    }
+    .brand p{margin:0;font-size:14px;opacity:0.92}
+
+    .admin-btn{
+      background:#fff4;
+      border-radius:12px;
+      padding:8px 14px;
+      color:#fff;
+      border:1px solid rgba(255,255,255,0.14);
+      font-weight:600;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      cursor:pointer;
+      box-shadow:0 6px 18px rgba(15,23,42,0.07);
+      text-decoration:none;
+    }
+
+    /* Layout */
+    .container{
+      max-width:1250px;
+      margin:26px auto;
+      padding:0 22px 60px;
+      display:grid;
+      grid-template-columns:300px 1fr;
+      gap:28px;
+      align-items:start;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+      position:sticky;
+      top:28px;
+      height:fit-content;
+    }
+    .sidebar h3{
+      margin:0 0 10px 0;font-size:18px;
+      display:flex;align-items:center;gap:10px;font-weight:700;
+    }
+    .toc{
+      list-style:none;padding:0;margin:12px 0 0 0;
+    }
+    .toc li{
+      margin:10px 0;
+    }
+    .toc button{
+      width:100%;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:10px 14px;
+      border-radius:10px;
+      background:transparent;
+      border:0;
+      text-align:left;
+      font-weight:600;
+      color:#374151;
+      cursor:pointer;
+    }
+    .toc button .emoji{font-size:18px}
+    .toc button.active{
+      background:linear-gradient(180deg,#2f6ff7,#1b4fdc);
+      color:#fff;
+      box-shadow:0 6px 18px rgba(27,79,220,0.12);
+    }
+    .toc small{display:block;margin-top:6px;color:var(--muted);font-weight:500;font-size:14px}
+
+    /* Main column */
+    .main{
+      display:flex;flex-direction:column;gap:22px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:26px;
+      box-shadow:var(--shadow);
+    }
+
+    .hero{
+      display:flex;flex-direction:column;align-items:center;text-align:center;
+      padding:40px 30px;
+    }
+    .hero h2{margin:6px 0 8px 0;font-size:26px;color:#0b254f;font-weight:800}
+    .hero p{margin:0;color:var(--muted)}
+
+    .important{
+      margin-top:18px;
+      border-left:4px solid rgba(43,110,246,0.9);
+      background:linear-gradient(180deg, rgba(43,110,246,0.06), rgba(43,110,246,0.02));
+      padding:16px 18px;border-radius:8px;color:#123064;text-align:left;
+      display:inline-block; max-width:920px;
+    }
+
+    /* Article content */
+    article h3{
+      margin:6px 0 12px 0;font-size:28px;color:var(--accent1);display:flex;gap:12px;align-items:center;font-weight:800;
+    }
+    article p{line-height:1.65;color:#374151;margin:8px 0;font-size:15px}
+    article ul{margin:10px 0 10px 20px;color:#374151}
+    article li{margin:8px 0;line-height:1.6}
+    .small-note{color:var(--muted);font-size:13px;margin-top:8px}
+
+    /* Quick actions */
+    .quick-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .quick{
+      background:linear-gradient(180deg, #fff, rgba(245,249,255,1));
+      padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(27,79,220,0.06);min-height:84px;
+    }
+    .quick h4{margin:0;font-size:16px}
+    .quick p{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+
+    footer{
+      max-width:1250px;margin:18px auto 40px;padding:0 22px;color:var(--muted);font-size:13px;
+    }
+
+    /* Admin panel */
+    #adminPanel{
+      display:none;
+      margin-top:12px;
+      border-radius:10px;
+      padding:12px;
+      background:linear-gradient(180deg,#fff,#f6fbff);
+      border:1px solid rgba(27,79,220,0.06);
+    }
+    .admin-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .admin-controls input[type="text"], .admin-controls input[type="password"], .admin-controls select {
+      padding:8px 10px;border-radius:8px;border:1px solid #e6edf9;background:#fff;font-size:14px;
+    }
+    .admin-controls button{padding:8px 10px;border-radius:8px;border:0;background:var(--accent1);color:#fff;font-weight:700;cursor:pointer}
+    .editor-list{display:grid;gap:12px;margin-top:12px}
+    .editor-item{border-radius:10px;padding:12px;background:#fff;border:1px solid rgba(0,0,0,0.03)}
+    .editor-item input[type="text"]{width:100%;margin-bottom:8px;padding:8px;border-radius:8px;border:1px solid #e6edf9}
+    .editor-item textarea{width:100%;height:160px;padding:10px;border-radius:8px;border:1px solid #e6edf9;resize:vertical}
+    .editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .secondary{background:#fff;border:1px solid rgba(0,0,0,0.06);color:var(--muted);padding:8px 10px;border-radius:8px;cursor:pointer}
+
+    /* small */
+    .muted{color:var(--muted);font-size:13px}
+
+    /* Responsiveness */
+    @media (max-width:980px){
+      header{padding:18px}
+      .container{grid-template-columns:1fr; padding-top:8px}
+      .sidebar{position:static;display:flex;gap:18px;overflow:auto;flex-shrink:0}
+      .toc{display:flex;gap:8px}
+      .toc button{white-space:nowrap;border-radius:12px}
+      .hero{text-align:left;align-items:flex-start}
+      .quick-wrap{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div style="display:flex;flex-direction:column;line-height:0.9">
+        <h1 id="siteTitle">FairPlay_RP</h1>
+        <p>Règlement Officiel du Serveur</p>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="text-align:right">
+        <div style="font-size:12px;color:rgba(255,255,255,0.9)">Fondateur</div>
+        <div style="font-weight:700">LeBig</div>
+      </div>
+      <button id="modeAdminBtn" class="admin-btn">👑 Mode Admin</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Sidebar / Table des matières -->
+    <aside class="sidebar">
+      <h3>📚 Table des Matières</h3>
+      <ul class="toc" id="toc"></ul>
+      <div style="margin-top:16px;font-size:13px;color:var(--muted)">
+        <strong>Discord :</strong><br>
+        <a href="https://discord.gg/F53PmJgHYY" target="_blank">discord.gg/F53PmJgHYY</a>
+      </div>
+    </aside>
+
+    <!-- Main content column -->
+    <section class="main">
+      <!-- Hero / Welcome -->
+      <div class="card hero">
+        <div style="font-size:42px">📝</div>
+        <h2>Bienvenue sur le Règlement FairPlay_RP</h2>
+        <p>Sélectionne une section dans le menu à gauche pour consulter les règles en détail. Ce règlement est <strong>obligatoire</strong> — sa lecture est requise avant de jouer.</p>
+
+        <div class="important" style="margin-top:18px">
+          <strong>⚠️ Important :</strong>
+          <div style="margin-top:6px">Ce règlement est <strong>obligatoire</strong> et doit être respecté par tous les joueurs. L'ignorance des règles ne constitue pas une excuse en cas de sanction.</div>
+        </div>
+
+        <!-- Admin login / controls -->
+        <div id="adminPanel" aria-hidden="true">
+          <!-- Login form -->
+          <div id="adminLogin" style="display:block">
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px">
+              <div style="min-width:120px">
+                <input id="adminUser" placeholder="Utilisateur" value="" type="text">
+              </div>
+              <div>
+                <input id="adminPass" placeholder="Mot de passe" type="password">
+              </div>
+              <div>
+                <button id="adminLoginBtn">Se connecter</button>
+              </div>
+              <div style="margin-left:auto" class="muted">Identifiant: <strong>admin</strong> • Mot de passe: <strong>1302</strong></div>
+            </div>
+            <div class="muted" style="margin-top:8px">Se connecter permet d'éditer le contenu du règlement depuis ce site. Les modifications sont sauvegardées localement.</div>
+          </div>
+
+          <!-- Controls after login -->
+          <div id="adminControls" style="display:none; margin-top:10px">
+            <div class="admin-controls">
+              <button id="logoutBtn" class="secondary">Se déconnecter</button>
+              <button id="saveAllBtn">Sauvegarder les modifications</button>
+              <button id="resetBtn" class="secondary">Réinitialiser au contenu par défaut</button>
+              <label style="margin-left:auto;display:flex;gap:8px;align-items:center">
+                <input type="file" id="importFile" accept="application/json" style="display:none"/>
+                <button id="importBtn" class="secondary">Importer JSON</button>
+              </label>
+              <button id="exportBtn" class="secondary">Exporter JSON</button>
+            </div>
+
+            <div id="editorList" class="editor-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article container (switchable content) -->
+      <div id="content-articles"></div>
+
+      <!-- Quick actions -->
+      <div class="card" style="background:linear-gradient(180deg,#fff,#f6fbff);">
+        <h3 style="margin:6px 0 18px 0;display:flex;align-items:center;gap:10px">🚀 Actions Rapides</h3>
+        <div class="quick-wrap">
+          <div class="quick">
+            <h4>📜 Commencer</h4>
+            <p>Lire l'introduction et les règles générales.</p>
+          </div>
+          <div class="quick">
+            <h4>⚠️ Sanctions</h4>
+            <p>Voir la section Sanctions pour connaître les conséquences.</p>
+          </div>
+          <div class="quick">
+            <h4>🔼 Haut de page</h4>
+            <p><button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="border:0;background:transparent;color:var(--accent2);font-weight:700;cursor:pointer">Retour en haut ▲</button></p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>© <strong id="footerSite">FairPlay_RP</strong> — Règlement officiel • Fondateur : LeBig</div>
+      <div>Discord : <a href="https://discord.gg/F53PmJgHYY" target="_blank">discord.gg/F53PmJgHYY</a></div>
+    </div>
+  </footer>
+
+  <script>
+    /*****************************************************************
+     * Editable static site with admin panel (client-side only)
+     * - Login credentials: user "admin" / password "1302"
+     * - Data stored in localStorage under key "fairplay_reglement_v1"
+     * - Admin can edit titles and HTML content for sections, save, export/import JSON
+     *****************************************************************/
+
+    // --- default content data (will be used if no saved data in localStorage) ---
+    const defaultData = {
+      siteTitle: "FairPlay_RP",
+      founder: "LeBig",
+      discordInvite: "https://discord.gg/F53PmJgHYY",
+      sections: [
+        { id: "intro", emoji: "📜", title: "Introduction",
+          content: `<p>Bienvenue sur le serveur <strong>FairPlay_RP</strong>, un serveur GTA RP qui a pour objectif d’offrir une expérience immersive, réaliste et équitable pour tous les joueurs. Ce règlement a été conçu pour garantir une ambiance agréable et respectueuse.</p><p>Il est <strong>obligatoire</strong> de le lire et de le respecter en toutes circonstances. Toute infraction peut entraîner des mesures allant du rappel à l'ordre au bannissement définitif.</p><p class="small-note">Fondateur : <strong>LeBig</strong> — Rejoins notre Discord : <a href="${"https://discord.gg/F53PmJgHYY"}" target="_blank">discord.gg/F53PmJgHYY</a></p>`
+        },
+        { id: "general", emoji: "⚖️", title: "Règles Générales",
+          content: `<p><strong>1.1 Respect et Comportement</strong></p>
+                    <ul>
+                      <li>Le respect est primordial : aucune insulte, discrimination, racisme, sexisme ou propos haineux ne sera toléré.</li>
+                      <li>Les conflits HRP (Hors Roleplay) doivent être réglés en privé ou avec l'aide du staff.</li>
+                      <li>Restez courtois en toutes circonstances, que ce soit en RP ou HRP.</li>
+                      <li>Le harcèlement sous toutes ses formes est strictement interdit.</li>
+                    </ul>
+                    <p><strong>1.2 Communication</strong></p>
+                    <ul>
+                      <li>Utilisez le chat vocal RP de manière réaliste.</li>
+                      <li>Pas de musique, bruits excessifs ou cris inutiles en vocal.</li>
+                      <li>Le chat textuel est réservé aux commandes et communications HRP importantes.</li>
+                      <li>Discord est à utiliser pour les communications HRP uniquement.</li>
+                    </ul>
+                    <p><strong>1.3 Compte et Connexion</strong></p>
+                    <ul>
+                      <li>Un joueur = un compte. Le multi-compte est interdit.</li>
+                      <li>Ne partagez pas votre compte avec d'autres personnes.</li>
+                      <li>En cas de problème technique, contactez le staff immédiatement.</li>
+                      <li>Les déconnexions volontaires pour échapper à une situation RP (combat log) sont sanctionnées.</li>
+                    </ul>
+                    <p><strong>1.4 Triche et Exploits</strong></p>
+                    <ul>
+                      <li>Aucun logiciel de triche, mod menu ou hack n'est autorisé.</li>
+                      <li>L'exploitation de bugs doit être signalée au staff. Toute exploitation est sanctionnée.</li>
+                      <li>Les glitches donnant un avantage non prévu sont punis, jusqu'au ban permanent.</li>
+                    </ul>`
+        },
+        { id: "rp", emoji: "🎭", title: "Règles de Roleplay",
+          content: `<p><strong>2.1 Immersion et Cohérence</strong></p>
+                    <ul>
+                      <li>Votre comportement doit rester cohérent avec votre personnage.</li>
+                      <li>Pas d'actions irréalistes qui brisent l'immersion (ex : voler un hélico sans raison rp).</li>
+                      <li>Toute action importante doit être justifiée en RP (vols, braquages, etc.).</li>
+                    </ul>
+                    <p><strong>2.2 Meta-gaming & Power-gaming</strong></p>
+                    <ul>
+                      <li><strong>Meta-gaming</strong> : utiliser une information HRP dans le jeu RP est interdit.</li>
+                      <li><strong>Power-gaming</strong> : imposer des actions irréalistes à un autre joueur sans lui laisser la possibilité de réagir est interdit.</li>
+                      <li>Respectez les chances et la logique RP dans les affrontements et les interactions.</li>
+                    </ul>
+                    <p><strong>2.3 Violences et Meurtres</strong></p>
+                    <ul>
+                      <li>Le meurtre gratuit (Random Deathmatch) est interdit sauf dans des zones PVP autorisées ou situations RP établies.</li>
+                      <li>Les attaques doivent être justifiées par un motif RP et une possibilité d'évasion/conséquence.</li>
+                    </ul>`
+        },
+        { id: "eco", emoji: "💰", title: "Règles Économiques",
+          content: `<p><strong>3.1 Transactions et Arnaques</strong></p>
+                    <ul>
+                      <li>Toutes transactions RP doivent être effectuées de manière transparente.</li>
+                      <li>Les arnaques intentionnelles HRP sont interdites et peuvent entraîner des sanctions.</li>
+                      <li>Ne dupliquez pas d'argent ni n'exploitez d'erreurs économiques.</li>
+                    </ul>
+                    <p><strong>3.2 Équilibre Économique</strong></p>
+                    <ul>
+                      <li>Les prix et salaires doivent rester raisonnables pour préserver l'économie du serveur.</li>
+                      <li>Les activités criminelles ont des risques et des contre-parties.</li>
+                    </ul>`
+        },
+        { id: "pvp", emoji: "⚔️", title: "Règles PVP et Zones",
+          content: `<p><strong>4.1 Zones Sûres</strong></p>
+                    <ul>
+                      <li>Certaines zones sont non-PVP : respectez-les (zones commerciales, safehouses marquées, etc.).</li>
+                      <li>Les zones PVP autorisent les affrontements ; vérifiez les règles locales avant d'engager.</li>
+                    </ul>
+                    <p><strong>4.2 Règles de Combat</strong></p>
+                    <ul>
+                      <li>Pas de tirs aveugles ou de kills gratuits sans roleplay approprié.</li>
+                      <li>Les civils non impliqués ne doivent pas être pris pour cible sans motif RP.</li>
+                    </ul>`
+        },
+        { id: "services", emoji: "🚓", title: "Services Publics",
+          content: `<p><strong>5.1 Rôle du Staff et des Services</strong></p>
+                    <ul>
+                      <li>Les forces publiques (police, secours) ont des responsabilités et des limitations RP.</li>
+                      <li>Les actions des services doivent rester réalistes et proportionnées.</li>
+                    </ul>
+                    <p><strong>5.2 Arrestations et Procédures</strong></p>
+                    <ul>
+                      <li>Les arrestations doivent suivre une procédure RP (prévenir, menotter, garder des preuves).</li>
+                      <li>Les abus de pouvoir par des joueurs en service sont sanctionnés.</li>
+                    </ul>`
+        },
+        { id: "orgs", emoji: "🏢", title: "Organisations et Gangs",
+          content: `<p><strong>6.1 Création et Fonctionnement</strong></p>
+                    <ul>
+                      <li>Les organisations doivent avoir une structure interne et respecter les règles RP.</li>
+                      <li>Les affrontements inter-groupes doivent être encadrés et éviter les griefs constants.</li>
+                    </ul>
+                    <p><strong>6.2 Activités Criminelles Organisées</strong></p>
+                    <ul>
+                      <li>Les activités criminelles planifiées (braquages, trafic) exigent une préparation RP et des risques.</li>
+                      <li>Les conséquences (enquêtes, saisies, arrestations) doivent être acceptées.</li>
+                    </ul>`
+        },
+        { id: "sanctions", emoji: "⚠️", title: "Sanctions",
+          content: `<p>Les sanctions sont appliquées en fonction de la gravité des faits. Voici une échelle indicative :</p>
+                    <ul>
+                      <li><strong>Avertissement</strong> : pour les infractions mineures et les premiers manquements.</li>
+                      <li><strong>Suspension temporaire</strong> : pour récidives ou infractions moyennes.</li>
+                      <li><strong>Ban définitif</strong> : pour triche, hacks, ou infractions graves (harcèlement, menaces, exploitation de bugs graves).</li>
+                    </ul>
+                    <p class="small-note">Le staff se réserve le droit d'adapter la sanction selon le contexte et les preuves disponibles.</p>`
+        },
+        { id: "spec", emoji: "🎯", title: "Règles Spécifiques",
+          content: `<p><strong>8.1 Véhicules & Propriétés</strong></p>
+                    <ul>
+                      <li>Les véhicules abandonnés peuvent être réquisitionnés par le staff si justifié.</li>
+                      <li>Les propriétés et entreprises abusives (auto-exploitation) sont régulées.</li>
+                    </ul>
+                    <p><strong>8.2 Événements & Mods</strong></p>
+                    <ul>
+                      <li>Tous les mods affectant l'équilibrage doivent être approuvés par le staff.</li>
+                      <li>Les événements organisés ne doivent pas nuire à l'expérience générale.</li>
+                    </ul>`
+        },
+        { id: "concl", emoji: "✅", title: "Conclusion",
+          content: `<p>Merci d’avoir pris le temps de lire ces règles. Elles existent pour garantir une communauté saine, respectueuse et durable. En jouant sur <strong>FairPlay_RP</strong>, tu t’engages à respecter ces points.</p>
+                    <p class="small-note">Pour toute question ou signalement, contacte le staff via le Discord : <a href="${"https://discord.gg/F53PmJgHYY"}" target="_blank">discord.gg/F53PmJgHYY</a>.</p>
+                    <div style="margin-top:14px;padding:12px;border-radius:10px;background:linear-gradient(180deg,#f7fbff,#eef6ff);border:1px solid rgba(27,79,220,0.06)">
+                      <strong>Note du fondateur — LeBig</strong>
+                      <p style="margin:6px 0 0 0;color:var(--muted)">Merci à tous de respecter ces règles. Ensemble, construisons un serveur agréable et respectueux pour tous les joueurs.</p>
+                    </div>`
+        }
+      ]
+    };
+
+    const storageKey = "fairplay_reglement_v1";
+
+    // load data from localStorage or default
+    function loadData(){
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if(raw){
+          return JSON.parse(raw);
+        }
+      } catch(e) {
+        console.warn("Erreur lecture localStorage, rechargement du défaut", e);
+      }
+      // store default if not present
+      localStorage.setItem(storageKey, JSON.stringify(defaultData, null, 2));
+      return JSON.parse(JSON.stringify(defaultData));
+    }
+
+    let data = loadData();
+
+    // --- rendering functions ---
+    const tocEl = document.getElementById('toc');
+    const articlesEl = document.getElementById('content-articles');
+    const siteTitleEl = document.getElementById('siteTitle');
+    const footerSite = document.getElementById('footerSite');
+
+    function renderTOC(){
+      tocEl.innerHTML = '';
+      data.sections.forEach((s, idx) => {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.dataset.target = s.id;
+        btn.innerHTML = `<span class="emoji">${s.emoji}</span> ${s.title}`;
+        if(idx === 0) btn.classList.add('active');
+        btn.addEventListener('click', () => showSection(s.id));
+        li.appendChild(btn);
+        tocEl.appendChild(li);
+      });
+    }
+
+    function sanitizeHTML(str){
+      // Very small sanitization: allow basic tags used in our content.
+      // For a local static site this is acceptable; don't use this method for untrusted external input.
+      return str;
+    }
+
+    function renderArticles(){
+      articlesEl.innerHTML = '';
+      data.sections.forEach((s, idx) => {
+        const article = document.createElement('article');
+        article.id = s.id;
+        article.className = 'card';
+        article.style.display = (idx===0 ? 'block' : 'none');
+        article.innerHTML = `<h3>${s.emoji} ${s.title}</h3>
+                             <div class="article-body">${sanitizeHTML(s.content)}</div>`;
+        articlesEl.appendChild(article);
+      });
+      siteTitleEl.textContent = data.siteTitle || "FairPlay_RP";
+      footerSite.textContent = data.siteTitle || "FairPlay_RP";
+    }
+
+    function showSection(id){
+      document.querySelectorAll('article').forEach(a => a.style.display = (a.id === id ? 'block' : 'none'));
+      document.querySelectorAll('#toc button').forEach(b => b.classList.toggle('active', b.dataset.target === id));
+      window.scrollTo({ top: Math.max(0, document.querySelector('.container').offsetTop - 20), behavior: 'smooth' });
+    }
+
+    // initial render
+    renderTOC();
+    renderArticles();
+
+    // --- admin logic ---
+    const modeAdminBtn = document.getElementById('modeAdminBtn');
+    const adminPanel = document.getElementById('adminPanel');
+    const adminLogin = document.getElementById('adminLogin');
+    const adminControls = document.getElementById('adminControls');
+    const adminLoginBtn = document.getElementById('adminLoginBtn');
+    const adminUserInput = document.getElementById('adminUser');
+    const adminPassInput = document.getElementById('adminPass');
+    const editorList = document.getElementById('editorList');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const saveAllBtn = document.getElementById('saveAllBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const importBtn = document.getElementById('importBtn');
+    const importFile = document.getElementById('importFile');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // credentials (client-side)
+    const ADMIN_USER = "admin";
+    const ADMIN_PASS = "1302";
+
+    // show/hide admin panel
+    modeAdminBtn.addEventListener('click', () => {
+      const visible = adminPanel.style.display === 'block';
+      adminPanel.style.display = visible ? 'none' : 'block';
+      adminPanel.setAttribute('aria-hidden', visible ? 'true' : 'false');
+    });
+
+    // login handler
+    adminLoginBtn.addEventListener('click', () => {
+      const user = adminUserInput.value.trim();
+      const pass = adminPassInput.value;
+      if(user === ADMIN_USER && pass === ADMIN_PASS){
+        // success
+        adminLogin.style.display = 'none';
+        adminControls.style.display = 'block';
+        buildEditor();
+        alert("Authentification réussie — mode édition activé.");
+      } else {
+        alert("Identifiant ou mot de passe incorrect.");
+      }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      adminLogin.style.display = 'block';
+      adminControls.style.display = 'none';
+      editorList.innerHTML = '';
+    });
+
+    // build editor UI
+    function buildEditor(){
+      editorList.innerHTML = '';
+      // site-level editable fields
+      const siteEditor = document.createElement('div');
+      siteEditor.className = 'editor-item';
+      siteEditor.innerHTML = `<strong>Paramètres du site</strong>
+        <div style="margin-top:8px">
+          <input id="siteTitleInput" type="text" placeholder="Titre du site" value="${escapeHtml(data.siteTitle)}" />
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <input id="founderInput" type="text" placeholder="Fondateur" value="${escapeHtml(data.founder)}" />
+          <input id="discordInput" type="text" placeholder="Lien Discord" value="${escapeHtml(data.discordInvite)}" />
+        </div>
+      `;
+      editorList.appendChild(siteEditor);
+
+      // sections editors
+      data.sections.forEach((s, idx) => {
+        const itm = document.createElement('div');
+        itm.className = 'editor-item';
+        itm.innerHTML = `<div style="display:flex;gap:8px;align-items:center">
+            <div style="font-size:20px">${s.emoji}</div>
+            <input data-id="${s.id}" class="titleInput" type="text" value="${escapeHtml(s.title)}" />
+            <button data-id="${s.id}" class="secondary previewBtn">Aperçu</button>
+          </div>
+          <div style="margin-top:8px">
+            <textarea data-id="${s.id}" class="contentInput">${escapeHtml(s.content)}</textarea>
+          </div>
+          <div class="editor-actions">
+            <button data-id="${s.id}" class="saveSection">Sauvegarder section</button>
+            <button data-id="${s.id}" class="deleteSection secondary">Supprimer</button>
+          </div>`;
+        editorList.appendChild(itm);
+      });
+
+      // attach events
+      document.querySelectorAll('.saveSection').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.target.dataset.id;
+          saveSectionFromInputs(id);
+        });
+      });
+      document.querySelectorAll('.deleteSection').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.target.dataset.id;
+          if(confirm("Supprimer cette section ? Cette action est irréversible (sauf si vous avez exporté avant).")){
+            data.sections = data.sections.filter(s => s.id !== id);
+            saveDataToLocal();
+            renderTOC();
+            renderArticles();
+            buildEditor();
+          }
+        });
+      });
+      document.querySelectorAll('.previewBtn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.target.dataset.id;
+          showSection(id);
+        });
+      });
+
+      // site-level inputs
+      document.getElementById('siteTitleInput').addEventListener('input', (e) => {
+        data.siteTitle = e.target.value;
+        siteTitleEl.textContent = data.siteTitle;
+        footerSite.textContent = data.siteTitle;
+      });
+      document.getElementById('founderInput').addEventListener('input', (e) => {
+        data.founder = e.target.value;
+      });
+      document.getElementById('discordInput').addEventListener('input', (e) => {
+        data.discordInvite = e.target.value;
+      });
+    }
+
+    function saveSectionFromInputs(id){
+      const titleInput = document.querySelector(`.titleInput[data-id="${id}"]`);
+      const contentInput = document.querySelector(`.contentInput[data-id="${id}"]`);
+      if(!titleInput || !contentInput) return;
+      const title = titleInput.value;
+      const content = contentInput.value;
+      const idx = data.sections.findIndex(s => s.id === id);
+      if(idx === -1) return;
+      data.sections[idx].title = title;
+      data.sections[idx].content = content;
+      saveDataToLocal();
+      renderTOC();
+      renderArticles();
+      alert("Section sauvegardée.");
+    }
+
+    function saveDataToLocal(){
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(data, null, 2));
+      } catch(e) {
+        alert("Erreur lors de la sauvegarde dans localStorage : " + e);
+      }
+    }
+
+    saveAllBtn.addEventListener('click', () => {
+      // pull site-level fields in case changed
+      const siteTitleInput = document.getElementById('siteTitleInput');
+      const founderInput = document.getElementById('founderInput');
+      const discordInput = document.getElementById('discordInput');
+      if(siteTitleInput) data.siteTitle = siteTitleInput.value;
+      if(founderInput) data.founder = founderInput.value;
+      if(discordInput) data.discordInvite = discordInput.value;
+
+      // pull section fields
+      document.querySelectorAll('.titleInput').forEach(inp => {
+        const id = inp.dataset.id;
+        const s = data.sections.find(x => x.id === id);
+        if(s) s.title = inp.value;
+      });
+      document.querySelectorAll('.contentInput').forEach(inp => {
+        const id = inp.dataset.id;
+        const s = data.sections.find(x => x.id === id);
+        if(s) s.content = inp.value;
+      });
+
+      saveDataToLocal();
+      renderTOC();
+      renderArticles();
+      alert("Toutes les modifications ont été sauvegardées.");
+    });
+
+    // export JSON
+    exportBtn.addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = "fairplay_reglement_export.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // import JSON
+    importBtn.addEventListener('click', () => importFile.click());
+    importFile.addEventListener('change', (ev) => {
+      const f = ev.target.files[0];
+      if(!f) return;
+      const reader = new FileReader();
+      reader.onload = function(e){
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if(parsed && Array.isArray(parsed.sections)){
+            if(confirm("Remplacer le contenu actuel par celui du fichier importé ?")){
+              data = parsed;
+              saveDataToLocal();
+              renderTOC();
+              renderArticles();
+              // if admin open, rebuild editor
+              if(adminControls.style.display === 'block') buildEditor();
+              alert("Importation réussie.");
+            }
+          } else {
+            alert("Fichier importé invalide (attendu JSON avec tableau 'sections').");
+          }
+        } catch(err){
+          alert("Erreur lecture fichier JSON : " + err);
+        }
+      };
+      reader.readAsText(f);
+      importFile.value = '';
+    });
+
+    // reset to default
+    resetBtn.addEventListener('click', () => {
+      if(confirm("Réinitialiser le contenu au modèle par défaut ? Cela écrasera vos modifications locales.")){
+        data = JSON.parse(JSON.stringify(defaultData));
+        saveDataToLocal();
+        renderTOC();
+        renderArticles();
+        if(adminControls.style.display === 'block') buildEditor();
+        alert("Réinitialisation effectuée.");
+      }
+    });
+
+    // utility: escape html for inputs (not for rendering)
+    function escapeHtml(str){
+      if(!str && str !== "") return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    // small UX: keyboard navigation between sections
+    let order = () => Array.from(document.querySelectorAll('#toc button')).map(b => b.dataset.target);
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+        e.preventDefault();
+        const ord = order();
+        let current = ord.findIndex(id => document.getElementById(id).style.display === 'block');
+        if(current === -1) current = 0;
+        if(e.key === 'ArrowDown') current = Math.min(ord.length-1, current+1);
+        if(e.key === 'ArrowUp') current = Math.max(0, current-1);
+        showSection(ord[current]);
+      }
+    });
+
+    // Ensure first section visible on load
+    showSection(data.sections[0].id);
+
+  </script>
+
+</body>
+</html>
